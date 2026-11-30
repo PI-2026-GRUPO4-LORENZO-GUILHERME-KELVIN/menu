@@ -1,339 +1,547 @@
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guilherme - About Me</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f2f7f4;
-            color: #26352c;
-            line-height: 1.6;
-        }
-        header, footer {
-            background: #26734d;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
-        .intro-header {
-            background: #2F9941;
-            font-size: 35px;
-        }
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Portfolio of Guilherme Rodrigues Carvalho
+  </title>
+  <link href="csslorenzo1.css" rel="stylesheet"/>
+  <script defer="" src="lorenzo-2.js">
+  </script>
+ </head>
+ <body>
+  <style>
+   :root {
+        --background: #f3f7f2;
+        --text: #26352a;
+        --card: #ffffff;
+        --header: #145c36;
+        --button: #238443;
+        --button-hover: #17652f;
+        --accent: #70ad45;
+        --border: #d5e3d5;
+        --shadow: rgba(0, 0, 0, 0.10);
+    }
+    /* Dark mode */
+    :root[data-theme="dark"] {
+        --background: #17231b;
+        --text: #e5eee6;
+        --card: #24352a;
+        --header: #0d3b25;
+        --button: #328c50;
+        --button-hover: #46a866;
+        --accent: #83bd60;
+        --border: #3b5944;
+        --shadow: rgba(0, 0, 0, 0.30);
+    }
+    * {
+        box-sizing: border-box;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--background);
+        color: var(--text);
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.6;
+        transition: background-color 0.3s, color 0.3s;
+    }
+    main {
+        width: 100%;
+        padding: 20px;
+    }
+    h1, h2, h3 {
+        color: var(--header);
+        line-height: 1.3;
+    }
+    :root[data-theme="dark"] h1,
+    :root[data-theme="dark"] h2,
+    :root[data-theme="dark"] h3 {
+        color: var(--accent);
+    }
+    p {
+        color: var(--text);
+    }
+    a {
+        color: var(--button);
+        transition: color 0.3s;
+    }
+    a:hover {
+        color: var(--button-hover);
+    }
+
+
+    header {
+        background-color: var(--header);
+        color: #ffffff;
+        text-align: center;
+        padding: 25px 15px;
+    }
+
+    header h1 {
+        color: #ffffff;
+        margin: 0;
+    }
+
+    .header-buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 18px;
+    }
+
+    .header-buttons button,
+    .language-button {
+        background-color: var(--button);
+        color: #ffffff;
+        border: 1px solid rgba(255,255,255,0.25);
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-size: 15px;
+        font-weight: bold;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .header-buttons button:hover,
+    .language-button:hover {
+        background-color: var(--button-hover);
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+
+
+
+    section,
+    article {
+        background-color: var(--card);
+        color: var(--text);
+        max-width: 1000px;
+        margin: 25px auto;
+        padding: 25px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 3px 8px var(--shadow);
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    section h2,
+    article h2 {
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 8px;
+    }
+
+    section img,
+    article img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+    }
+
+
+
+
+    img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
+
+    figure {
+        margin: 20px auto;
+        text-align: center;
+    }
+
+    figcaption {
+        color: var(--text);
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+
+
+    .carousel,
+    .carrossel,
+    .carousel-container,
+    .carrossel-container {
+        position: relative;
+        width: 100%;
+        max-width: 750px;
+        margin: 25px auto;
+        overflow: hidden;
+        border-radius: 12px;
+        background-color: var(--card);
+    }
+
+    .carousel img,
+    .carrossel img,
+    .carousel-container img,
+    .carrossel-container img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .slides,
+    .carousel-slides {
+        display: flex;
+        overflow: hidden;
+    }
+
+    .slide {
+        min-width: 100%;
+    }
+
+
+
+
+    .video-container,
+    .video,
+    .youtube-container {
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+        margin: 25px auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .video-container iframe,
+    .video iframe,
+    .youtube-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 10px;
+    }
+
+
+
+
+    .cronica,
+    .chronicle,
+    .cronica-container {
+        background-color: var(--card);
+        color: var(--text);
+        max-width: 850px;
+        margin: 25px auto;
+        padding: 25px;
+        border-left: 5px solid var(--accent);
+        border-radius: 8px;
+        box-shadow: 0 3px 8px var(--shadow);
+    }
+
+    .cronica p,
+    .chronicle p,
+    .cronica-container p {
+        line-height: 1.8;
+        text-align: justify;
+    }
+
+
+
+
+    hr {
+        border: none;
+        border-top: 2px solid var(--accent);
+        margin: 25px 0;
+    }
+
+    button {
+        font-family: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+    }
+
+
+
+    footer {
+        background-color: var(--header);
+        color: #ffffff;
+        text-align: center;
+        padding: 25px 15px;
+        margin-top: 30px;
+    }
+
+    footer p,
+    footer a {
+        color: #ffffff;
+    }
+
+    footer a:hover {
+        color: #b9e69e;
+    }
+
+
+
+    @media (max-width: 600px) {
         main {
-            max-width: 1000px;
-            margin: 20px auto;
-            padding: 25px;
-            background: white;
-            border-radius: 8px;
+            padding: 10px;
         }
-        h2 {
-            color: #26734d;
+
+        section,
+        article {
+            padding: 17px;
+            margin: 15px auto;
+        }
+
+        header {
+            padding: 20px 10px;
+        }
+
+        .header-buttons {
+            flex-direction: column;
+        }
+
+        .header-buttons button,
+        .language-button {
+            width: 100%;
+            max-width: 240px;
             text-align: center;
-            font-size: 32px;
-            border-bottom: 2px solid #d6e9dc;
-            padding-bottom: 5px;
-            margin-top: 30px;
         }
-        section p {
-            text-align: justify;
-            font-size: 20px;
-            margin: 20px 2%;
+
+        .carousel img,
+        .carrossel img,
+        .carousel-container img,
+        .carrossel-container img {
+            height: 250px;
         }
-        .cronica {
-            background: #faf9f2;
-            padding: 15px;
-            border-radius: 8px;
+
+        .cronica p,
+        .chronicle p,
+        .cronica-container p {
+            text-align: left;
         }
-        a {
-            color: #176b43;
-            overflow-wrap: anywhere;
+    }
+
+
+
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
         }
-        iframe {
-            display: block;
-            max-width: 100%;
-            margin: 20px auto;
+
+        *,
+        *::before,
+        *::after {
+            transition: none !important;
+            animation: none !important;
         }
-        @media print {
-            body, main {
-                background: white;
-                box-shadow: none;
-            }
-        }
-    </style>
-</head>
-<body>
-
-<header class="intro-header">
-    Who Am I?
-</header>
-
-<main>
-
-<section>
+    }
+  </style>
+  <header>
+   <h1>
+    Who am I?
+   </h1>
+   <nav class="header-buttons">
+    <button id="theme-toggle" type="button">
+     Dark mode
+    </button>
+    <a class="language-button" href="Guilherme-perfil(en).html">
+     English version
+    </a>
+   </nav>
+  </header>
+  <main class="container">
+   <section class="card-section">
     <p>
-        Hello, my name is Guilherme Rodrigues Carvalho. I was born
-        in the city of Toledo, in the state of Paraná, on February
-        14, 2011. I am currently a student at IFPR in Toledo, which
-        is actually an extension of the IF campus in
-        Assis Chateaubriand.
+     Hello, my name is Guilherme Rodrigues Carvalho. I was born in the city of Toledo, in Paraná, on February 14, 2011. I am currently a student at IFPR Toledo Campus, which is actually an extension of the IFPR campus in Assis Chateaubriand.
     </p>
-
     <p>
-        I have always been a good student. Although I have studied
-        in public schools my entire life, I have always done well
-        academically. I have never received a grade below the
-        passing average throughout my school years.
-
-        My education began at Escola Ecológica Ari Arcacio Gosler,
-        in Toledo. I studied there from preschool until the fifth
-        grade of elementary school. Even though I spent many years
-        at that school, I never had any major problems.
-
-        After finishing fifth grade, I had to change schools
-        because that school only offered classes up to that grade.
-        I transferred to Colégio Estadual João Cândido, where I
-        studied from sixth to eighth grade.
-
-        The education was average. In general, the teachers were
-        not bad, but the students often disrupted lessons because
-        they could not remain quiet. Despite that, I continued
-        studying there.
-
-        After finishing eighth grade, another school was completed
-        across the street from where I lived. To make transportation
-        easier, I changed schools. It was an interesting school,
-        and the education was better than at my previous school.
-        However, I stayed there for only one year because I managed
-        to get a place at IFPR.
+     I have always been a good student. Although I have studied in public schools my entire life, I am good at studying and have never received a grade below the average in any of the several years I have attended school. My education began at Escola Ecológica Ari Arcacio Gosler, in the city of Toledo itself. I stayed at this school from elementary school until the fifth grade and, despite spending so much time there, I never had any major problems. Soon after finishing the fifth grade, I had to change schools, since the school only had classes up to the fifth grade. I was transferred to Colégio Estadual João Cândido, where I studied from the sixth grade through the eighth grade. The education was fairly average: in general, the teachers were not bad, but the students greatly disrupted learning because they could not remain silent. Despite this, I continued at the school. Soon after finishing the eighth grade, the construction of another school across the street from where I lived was completed. To make transportation easier, I changed schools. It was an interesting school, with a higher standard of education than my previous school, but I only stayed for one year because I managed to get a place at IFPR.
     </p>
-</section>
-
-<section>
-    <h2>My Birth</h2>
+   </section>
+   <section class="card-section">
+    <h2>
+     My Birth
+    </h2>
     <p>
-        I remember the month of February well, when Guilherme
-        Rodrigues Carvalho was born. He came into the world in
-        Toledo, Paraná, in the Jardim Europa neighborhood,
-        bringing great joy to our family.
-
-        Everyone was excited about his arrival, and finally
-        the moment came to meet him. It was a special day
-        for everyone, one of those moments that remain
-        in our memories.
-
-        From then on, Guilherme began his own story, surrounded
-        by family and new experiences. His birth was the beginning
-        of a journey that, over the years, brought many moments,
-        lessons, and memories.
-
-        That is how I remember that February: as the month
-        when Guilherme arrived and became part of our family.
+     I remember the month of February well, when Guilherme Rodrigues Carvalho was born. He came into the world in Toledo, Paraná, in the Jardim Europa neighborhood, bringing great joy to our family. The anticipation of his arrival was great, and finally the moment to meet him had come. It was a memorable day for all of us, one of those moments that remain in our memories. From then on, Guilherme began his own story, surrounded by family and new experiences. His birth was the beginning of a journey that, over the years, brought many moments, lessons, and memories. That is how I remember that February: as the month when Guilherme arrived and became part of our family.
     </p>
-</section>
-
-<section>
-    <h2>Current Situation and Future Perspectives</h2>
+   </section>
+   <section class="card-section">
+    <h2>
+     Current Situation and Future Prospects
+    </h2>
     <p>
-        Currently, I am working towards building my professional
-        future in the field of programming. I am interested
-        in technology and believe that working with programming
-        can provide me with opportunities for growth, learning,
-        and professional achievement.
-
-        At this moment, I am preparing myself by developing
-        my knowledge and acquiring the skills necessary
-        to enter the job market.
-
-        In the future, my goal is to work professionally
-        in programming and build a stable and successful career.
-        I want to keep learning, follow new technologies,
-        and constantly improve my skills.
-
-        I hope that, through effort and determination,
-        I can turn my interest in programming into a profession
-        and build a career that I can be proud of.
+     Currently, I am seeking to build my professional future in the field of programming. I am interested in technology and believe that working with programming can provide me with opportunities for growth, learning, and professional fulfillment. At this moment, I am in a preparation phase, during which I intend to develop my knowledge and acquire the skills necessary to enter the job market.
     </p>
-</section>
-
-<section>
-    <h2>Where I Live</h2>
     <p>
-        Jardim Gisela is a neighborhood in Toledo, in western
-        Paraná, which developed alongside the growth of the city.
-        Over the years, new families arrived in the area,
-        contributing to the formation of the community
-        and the development of streets, homes, businesses,
-        and services.
-
-        An interesting fact is that the growth of Jardim Gisela
-        reflects an important characteristic of Toledo:
-        the city developed from a small settlement formed
-        during the colonization period into a municipality
-        with several neighborhoods and a much larger population.
-
-        Therefore, places that today seem to have always been
-        part of the city are actually the result of urban expansion
-        over several decades.
-
-        Jardim Gisela is currently mainly a residential area
-        and is part of Toledo's history of growth. Its residents,
-        streets, and public spaces are part of the transformation
-        of the municipality and help build the community's identity.
+     Looking ahead, my goal is to work professionally in programming and achieve a stable and successful career. I want to keep learning, follow new technologies, and continue improving my skills. I hope that, with effort and determination, I can turn my interest in programming into a profession and build a professional life that I can be proud of.
     </p>
-</section>
-
-<section>
-    <h2>My Neighborhood</h2>
+   </section>
+   <section class="card-section">
+    <h2>
+     Where I Live
+    </h2>
     <p>
-        An important event that took place in the neighborhood
-        was the inauguration of the new Colégio Estadual
-        Jardim Gisella.
-
-        The school received a new structure, with classrooms,
-        a library, laboratories, activity rooms, and a sports court.
-
-        The inauguration took place in February 2025 and was
-        attended by students, teachers, residents, and authorities.
-
-        This initiative can be related to the Contemporary
-        Cross-Cutting Themes because it involves education,
-        citizenship, and improving the quality of life
-        of people living in the area.
-
-        With the new school, students gained a better place
-        to study and carry out their activities.
+     Jardim Gisela is a neighborhood in Toledo, in western Paraná, which developed alongside the city's growth. Over the years, new families arrived in the region, contributing to the formation of the community and the development of its streets, homes, businesses, and services.
     </p>
-</section>
-
-<header>
-    <h1>Contemporary Cross-Cutting Themes:
-    Health Care</h1>
-    <p>Jardim Gisela Neighborhood — Toledo, Paraná</p>
-</header>
-
-<section>
-    <h2>1. Health Actions and Activities</h2>
     <p>
-        In Jardim Gisela, health care involves disease prevention,
-        access to public services, and healthy habits.
+     An interesting fact is that the growth of Jardim Gisela reflects an important characteristic of Toledo: the city went from being a small community formed during the colonization period to becoming a municipality with several neighborhoods and a much larger population. Thus, places that today seem to have been part of the city for a long time are actually the result of urban expansion that took place over the decades.
     </p>
-    <ul>
-        <li><strong>Health services:</strong> The area has municipal
-        services, including the Municipal Health Department
-        and the Maternal and Child Outpatient Clinic.</li>
-
-        <li><strong>Physical activities:</strong> Arroio Marreco
-        Linear Park provides space for walking and outdoor leisure.</li>
-
-        <li><strong>Leisure:</strong> Praça da Criança contributes
-        to recreation and family interaction.</li>
-
-        <li><strong>Prevention:</strong> Vaccination, balanced
-        nutrition, and medical checkups are important
-        for quality of life.</li>
-    </ul>
-</section>
-
-<section>
-    <h2>2. Records, Media and Reports</h2>
-    <ul>
-        <li>Photo of Arroio Marreco Linear Park.</li>
-        <li>Photo of the Municipal Health Department.</li>
-        <li>Photo of Praça da Criança.</li>
-    </ul>
-
     <p>
-        Source:
-        <a href="https://www.toledo.pr.gov.br/portais/saude"
-           target="_blank" rel="noopener noreferrer">
-            Toledo Municipal Health Department
-        </a>
+     Jardim Gisela is currently a mainly residential area and is part of Toledo's growth history. Its residents, streets, and public spaces are part of the municipality's transformation and help build the community's identity.
     </p>
-
-    <p>
-        <em>Images can be obtained from public sources
-        or taken by the student.</em>
-    </p>
-</section>
-
-<section>
-    <h2>3. Short Story: A Healthy Morning in Jardim Gisela</h2>
-    <div class="cronica">
-        <p>
-            One morning, Lucas was walking through Jardim Gisela
-            when he met Mrs. Helena, a resident who enjoyed
-            exercising outdoors.
-        </p>
-        <p>
-            "Walking a little every day is good for both
-            the body and the mind," she said.
-        </p>
-        <p>
-            Lucas realized that he spent too much time sitting
-            down and decided to change some habits. He started
-            walking more, drinking water, and paying attention
-            to his diet.
-        </p>
-        <p>
-            That day, he understood that taking care of his health
-            depends on small actions and also on access to health
-            services and recreational spaces in the neighborhood.
-        </p>
+    <h3>
+     My Neighborhood
+    </h3>
+    <div class="carousel-container">
+     <div class="carousel-slides">
+      <div class="carousel-slide">
+       <img alt="Diva Paim Barth Municipal Lake" src="imagems/lago-municipal-de-toledo.jpg"/>
+      </div>
+      <div class="carousel-slide">
+       <img alt="Christ the King Cathedral in Toledo" src="imagems/images.jpg"/>
+      </div>
+      <div class="carousel-slide">
+       <img alt="Theater and Square in Downtown Toledo" src="imagems/teatro-municipal-de-toledo.jpg"/>
+      </div>
+     </div>
     </div>
-    <p><em>Fictional story for school purposes.</em></p>
-</section>
-
-<section>
-    <h2>4. Contemporary Cross-Cutting Themes</h2>
-    <ul>
-        <li><strong>Health:</strong> Disease prevention and healthy habits.</li>
-        <li><strong>Environment:</strong> Preservation of parks and public spaces.</li>
-        <li><strong>Citizenship:</strong> Appreciation of public services and community participation.</li>
-        <li><strong>Food Education:</strong> Balanced nutrition and hydration.</li>
-        <li><strong>Family and Social Life:</strong> Interaction, leisure, and collective well-being.</li>
-    </ul>
-</section>
-
-<section>
-    <h2>5. Conclusion</h2>
+   </section>
+   <section class="card-section">
+    <h2>
+     TCTs: Healthcare in Jardim Gisela
+    </h2>
+    <h3>
+     1. Health Actions and Activities
+    </h3>
     <p>
-        Promoting health in Jardim Gisela depends on healthy habits,
-        disease prevention, public services, and recreational spaces.
-        Small actions help improve the population's quality of life.
+     In Jardim Gisela, healthcare involves disease prevention, access to public services, and the practice of healthy habits.
     </p>
-</section>
-
-<section>
-    <h2>6. Research Sources</h2>
     <ul>
-        <li>
-            <a href="https://www.toledo.pr.gov.br/portais/saude"
-               target="_blank" rel="noopener noreferrer">
-                Toledo City Hall — Health
-            </a>
-        </li>
-        <li>
-            <a href="https://cnes2.datasus.gov.br/"
-               target="_blank" rel="noopener noreferrer">
-                National Register of Health Facilities
-            </a>
-        </li>
+     <li>
+      Health Services: the region has municipal services, including the Municipal Health Department and the Maternal and Child Outpatient Clinic.
+     </li>
+     <li>
+      Physical Activities: Arroio Marreco Linear Park provides space for walking and outdoor recreation.
+     </li>
+     <li>
+      Leisure: Children's Square contributes to recreation and family interaction.
+     </li>
+     <li>
+      Prevention: vaccination, a balanced diet, and medical checkups are important for quality of life.
+     </li>
     </ul>
-</section>
-
-</main>
-
-<footer>
-    <p>Contemporary Cross-Cutting Themes — Health Care in Jardim Gisela</p>
-    <p>Toledo — Paraná, Brazil</p>
-</footer>
-
-<iframe style="text-align: center" width="560" height="315" src="https://www.youtube.com/embed/7OE5cc7gPMQ?si=OIxTSmnOwqEn97DK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/969HAX-J28k?si=qGz0E1Pikw6Ob5qK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-</body>
+    <h3>
+     2. Records, Media, and Reports
+    </h3>
+    <ul>
+     <li>
+      Photo of Arroio Marreco Linear Park.
+     </li>
+     <li>
+      Photo of the Municipal Health Department.
+     </li>
+     <li>
+      Photo of Children's Square.
+     </li>
+    </ul>
+    <p>
+     Source:
+     <a href="https://www.toledo.pr.gov.br/portais/saude" rel="noopener noreferrer" target="_blank">
+      Toledo Municipal Health Department
+     </a>
+    </p>
+    <p>
+     <em>
+      Images can be obtained from public sources or taken by the student.
+     </em>
+    </p>
+    <h3>
+     3. Chronicle: A Morning of Health in Jardim Gisela
+    </h3>
+    <div class="cronica-box">
+     <p>
+      One morning, Lucas was walking through Jardim Gisela when he met Mrs. Helena, a resident who enjoyed exercising outdoors.
+     </p>
+     <p>
+      &mdash; Walking a little every day is good for the body and mind &mdash; she commented.
+     </p>
+     <p>
+      Lucas realized that he spent too much time sitting and decided to change some of his habits. He started walking more, drinking water, and paying attention to his diet.
+     </p>
+     <p>
+      That day, he understood that taking care of one's health depends on small actions and also on access to healthcare services and leisure spaces in the neighborhood.
+     </p>
+    </div>
+    <p>
+     <em>
+      Fictional chronicle for school purposes.
+     </em>
+    </p>
+    <h3>
+     4. TCTs &mdash; Contemporary Cross-Cutting Themes
+    </h3>
+    <ul>
+     <li>
+      Health: disease prevention and healthy habits.
+     </li>
+     <li>
+      Environment: preservation of parks and public spaces.
+     </li>
+     <li>
+      Citizenship: appreciation of public services and community participation.
+     </li>
+     <li>
+      Food Education: balanced diet and hydration.
+     </li>
+     <li>
+      Family and Social Life: interaction, leisure, and collective well-being.
+     </li>
+    </ul>
+    <h3>
+     5. Conclusion
+    </h3>
+    <p>
+     Promoting health in Jardim Gisela depends on healthy habits, disease prevention, public services, and leisure spaces. Small actions help improve the population's quality of life.
+    </p>
+    <h3>
+     6. Research Sources
+    </h3>
+    <ul>
+     <li>
+      Toledo City Hall &mdash; Health: https://www.toledo.pr.gov.br/portais/saude
+     </li>
+     <li>
+      National Registry of Health Establishments: https://cnes2.datasus.gov.br/
+     </li>
+    </ul>
+   </section>
+   <section class="card-section">
+    <h2>
+     Videos
+    </h2>
+    <div class="video-embed-container">
+     <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="True" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/7OE5cc7gPMQ?si=OIxTSmnOwqEn97DK" title="Video about health">
+     </iframe>
+    </div>
+    <div class="video-embed-container">
+     <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="True" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/969HAX-J28k?si=qGz0E1Pikw6Ob5qK" title="Additional video">
+     </iframe>
+    </div>
+   </section>
+  </main>
+  <footer>
+   <p>
+    <span class="current-year">
+     2026
+    </span>
+    - Guilherme Rodrigues Carvalho | IFPR Toledo Campus
+   </p>
+  </footer>
+ </body>
 </html>
